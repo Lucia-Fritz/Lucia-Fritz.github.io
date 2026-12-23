@@ -1,0 +1,165 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rediseño del flujo de turnos · Lucía Fritz </title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="caso">
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="topbar"><div class="wrap">
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="index.html">Lucía Fritz</a>
+    <ul>
+      <li><a href="index.html#proyectos" aria-current="page">Proyectos</a></li>
+      <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</div></header>
+
+<main id="contenido" class="wrap">
+  <div class="caso-head">
+    <p class="meta"><span class="etiqueta">Proyecto de diplomatura</span> Individual · Diplomatura UX/UI Avanzado</p>
+    <h1>Rediseño del flujo de turnos de un portal de pacientes</h1>
+
+    <div class="franja" role="list" aria-label="Resultados principales">
+      <div role="listitem"><span class="cifra">6&#8239;→&#8239;2</span><small>decisiones antes de ver resultados</small></div>
+      <div role="listitem"><span class="cifra">2,45:1&#8239;→&#8239;4,96:1</span><small>contraste del color principal de la marca (WCAG AA)</small></div>
+      <div role="listitem"><span class="cifra">~12&#8239;h&#8239;→&#8239;~5&#8239;h</span><small>armado del sistema de diseño, frente al primero que armé (estimación propia)</small></div>
+    </div>
+  </div>
+
+  <img class="img" src="img/caso-portada.webp" alt="Pantallas finales del rediseño: reservar turno y turnos disponibles">
+
+  <!-- 1. Contexto -->
+  <section>
+    <span class="etq">1 · Contexto</span>
+    <div class="texto">
+      <p>El portal de pacientes del Hospital Italiano permite gestionar turnos, estudios, medicamentos y cobertura. El proyecto individual del curso consistía en rediseñar un flujo, y consideré que el de gestión de turnos era el más relevante: rediseñé la reserva de turno de punta a punta.</p>
+    </div>
+  </section>
+
+  <!-- 2. Problema -->
+  <section>
+    <span class="etq">2 · Problema</span>
+    <div class="texto">
+      <p><strong>Objetivo del negocio:</strong> que el paciente pueda autogestionar su salud.</p>
+      <p><strong>Problema:</strong> en una encuesta a 13 personas, el 38,5% reportó confusión al sacar un turno y el 82% terminaba resolviéndolo por teléfono o de forma presencial.</p>
+    </div>
+    <h3>Línea de base (estimación propia, sin datos del hospital)</h3>
+    <table>
+      <thead><tr><th>Dimensión</th><th>Estimación</th></tr></thead>
+      <tbody>
+        <tr><td>Tasa de finalización de la reserva de turno</td><td>~42%</td></tr>
+        <tr><td>Tiempo para completar la reserva del turno</td><td>~3,5 min (17 clics contados en mi auditoría)</td></tr>
+        <tr><td>Tasa de recuperación ante búsquedas sin resultados o con errores</td><td>~18%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Rol -->
+  <section>
+    <span class="etq">3 · Mi rol</span>
+    <div class="texto">
+      <p>Fue un proyecto individual: hice la investigación, el diseño y el prototipo.</p>
+    </div>
+  </section>
+
+  <!-- 4. Proceso -->
+  <section>
+    <span class="etq">4 · Proceso e investigación</span>
+    <div class="texto">
+      <ul class="lista">
+        <li><strong>Diagnóstico:</strong> modelo de Garrett, evaluación heurística y 5 tests moderados del portal actual, que dejaron 3 problemas principales.</li>
+        <li><strong>Mapa de experiencia:</strong> construido con esos 5 tests. La mayor caída emocional fue cuando aparecía "Ningún dato disponible en esta tabla".</li>
+        <li><strong>Encuesta a 13 personas:</strong> confirmó la confusión y la salida por teléfono.</li>
+        <li><strong>Tree testing con 10 participantes:</strong> el éxito fue de 50% en la tarea 1 y de 60% en la tarea 2.</li>
+        <li><strong>Auditoría de accesibilidad:</strong> 15 barreras detectadas y 15 mejoras propuestas.</li>
+      </ul>
+    </div>
+    <div class="dos">
+      <div><img class="img" src="img/caso-mapa-experiencia.webp" alt="Mapa de experiencia del portal actual en cinco etapas, con acciones, citas, curva de emociones y brechas del servicio. El punto más bajo es la etapa de buscar y encontrar turno."><p class="pie">Mapa de experiencia del portal actual, a partir de 5 tests moderados.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Solución -->
+  <section>
+    <span class="etq">5 · Solución</span>
+    <table>
+      <thead><tr><th></th><th>Antes</th><th>Después</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Configurar la búsqueda</th>
+          <td>Había que tomar 6 decisiones antes de saber si existían turnos: tipo de turno, profesional o especialidad, elegir una opción, modalidad, lugares y filtros avanzados.</td>
+          <td><strong>Pantalla 1:</strong> Solo especialidad y profesional. La reserva de estudios pasó a su propio acceso en el menú, porque no se piden los mismos datos que para una consulta.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ver resultados</th>
+          <td>Si no había turnos, había que volver atrás y ver qué elementos de la búsqueda modificar.</td>
+          <td><strong>Pantalla 2:</strong> Resultados a la vista, con cambio de profesional o "Todos", filtros de banda horaria, sede y modalidad (presencial, teleconsulta o ambos), y un calendario que marca los días con turnos.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cuando algo falla</th>
+          <td>Mensajes técnicos sin salida.</td>
+          <td>Estados vacío y error que explican qué pasó y ofrecen alternativas, conservando la búsqueda.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="texto">
+      <p>También unifiqué los nombres de cada sección, 15 reescrituras de microcopy en voseo y un sistema de diseño con tokens en modo Light y Dark.</p>
+    </div>
+    <div class="dos">
+      <div><img class="img" src="img/caso-pantalla1.webp" alt="Pantalla 1: reservar turno, con el desplegable de especialidades abierto y el campo de profesional"><p class="pie">Pantalla 1: solo especialidad y profesional.</p></div>
+      <div><img class="img" src="img/caso-pantalla2.webp" alt="Pantalla 2: turnos disponibles, con calendario, filtros de sede, banda horaria y profesionales, y tabla de resultados"><p class="pie">Pantalla 2: resultados a la vista, con filtros y calendario.</p></div>
+    </div>
+    <div class="dos">
+      <div><img class="img" src="img/caso-estados.webp" alt="Dos estados: No hay turnos disponibles, con alternativas, y Turno reservado por otro paciente, con opciones para continuar"><p class="pie">Estados vacío y error: explican qué pasó y ofrecen salidas, conservando la búsqueda.</p></div>
+    </div>
+    <div class="dos">
+      <div><img class="img" src="img/caso-sistema.png" alt="Sistema de diseño: primitivos de color, tipografía, espaciado, radios, tokens semánticos y componentes en modo Light y Dark"><p class="pie">Sistema de diseño: tokens y componentes en modo Light y Dark.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Resultados -->
+  <section>
+    <span class="etq">6 · Resultados</span>
+    <div class="texto">
+      <ul class="lista">
+        <li>De 6 a 2 decisiones antes de ver resultados.</li>
+        <li>Contraste de 2,45:1 a 4,96:1 (AA).</li>
+        <li>15 barreras de accesibilidad con propuesta de mejora.</li>
+        <li>Armado del sistema de diseño: ~5 h, frente a ~12 h en el primero que armé (estimación propia).</li>
+      </ul>
+      <p><strong>Objetivos esperados (hipótesis, no resultados medidos):</strong> +15% de finalización, bajar el tiempo para reservar de 3,5 a 2,2 min y +25% de recuperación tras no encontrar turnos.</p>
+      <p class="nota">La validación del prototipo fue una simulación asistida por IA. Queda pendiente un testeo con usuarios reales.</p>
+    </div>
+  </section>
+
+  <!-- 7. Aprendizajes -->
+  <section>
+    <span class="etq">7 · Aprendizajes</span>
+    <div class="texto">
+      <ul class="lista">
+        <li><strong>Validar antes de diseñar:</strong> quise comprobar si lo que me pasaba a mí también les pasaba a los demás, antes de proponer.</li>
+        <li><strong>Observar muestra lo inesperado:</strong> vi cómo volvían atrás para cambiar la búsqueda, cuántos clics hacían, que casi nadie usaba o veía los filtros avanzados (por el bajo contraste) y que ordenar la tabla por columna lo descubrió solo una persona.</li>
+        <li><strong>Con más tiempo:</strong> testearía el prototipo con usuarios reales para ajustar con fundamentos.</li>
+        <li><strong>IA como acelerador, no como reemplazo:</strong> me ayudó con UX writing, voz y tono, tokens del modo oscuro y síntesis de la investigación, siempre con revisión manual.</li>
+        <li>El prototipado de interacciones es mi próxima área de desarrollo.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Proyecto de rediseño realizado en una diplomatura. No está afiliado al Hospital Italiano de Buenos Aires. · <a href="index.html">Volver al inicio</a></div>
+</footer>
+</body>
+</html>
+
